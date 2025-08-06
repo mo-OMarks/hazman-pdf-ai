@@ -30,21 +30,39 @@ const client = new BedrockAgentRuntimeClient({
   }),
 });
 
+async function pdfSearch(forecastDate) {
+  console.log("Searching PDF for forecast date:", forecastDate);
+  try {
+    // Implement PDF search logic here
+  } catch (error) {
+    console.error("Error searching PDF:", error);
+    throw error;
+  }
+}
+
+async function extractForecastDateFromQuestion(question) {
+  console.log("Extracting forecast date from question:", question);
+  // Implement date extraction logic here
+  const forecastDate = "2023-10-01"; // Placeholder for actual date extraction logic
+  return forecastDate;
+}
+
 async function queryKnowledgeBase(query) {
+  console.log("Querying knowledge base:", query);
   try {
     const input = {
-      knowledgeBaseId: process.env.KNOWLEDGE_BASE_ID,
       input: { text: query },
       retrieveAndGenerateConfiguration: {
         type: "KNOWLEDGE_BASE",
         knowledgeBaseConfiguration: {
+          knowledgeBaseId: process.env.KNOWLEDGE_BASE_ID,
+          modelArn: process.env.BEDROCK_MODEL_ARN,
           retrievalConfiguration: {
             vectorSearchConfiguration: {
               numberOfResults: 5,
             },
           },
           generationConfiguration: {
-            modelArn: process.env.BEDROCK_MODEL_ARN,
           },
         },
       },

@@ -1,11 +1,24 @@
 require("dotenv").config();
-const { queryKnowledgeBase } = require("./kbTool");
+const { queryKnowledgeBase, pdfSearch, extractForecastDateFromQuestion } = require("./kbTool");
 const { StateGraph, END } = require("@langchain/langgraph");
 
 const answerNode = async (state) => {
   const question = state.question;
   const answer = await queryKnowledgeBase(question);
   return { answer };
+};
+
+// Define a node that used the llm to extract a date from the question
+const extractDateNode = async (state) => {
+  const question = state.question;
+  const forecastDate = await extractForecastDateFromQuestion(question);
+  return { forecastDate };
+};
+
+const pdfNode = async (state) => {
+  const forecastDate = state.forecastDate;
+  const pdfResult = await pdfSearch(forecastDate);
+  return { pdfResult };
 };
 
 // Create a StateGraph
@@ -18,6 +31,8 @@ const workflow = new StateGraph({
 
 // Add nodes - using "queryNode" instead of "answer" to avoid conflict
 workflow.addNode("queryNode", answerNode);
+// workflow.addNode("extractDateNode", extractDateNode);
+// workflow.addNode("pdfNode", pdfNode);
 
 // Set entry point
 workflow.setEntryPoint("queryNode");

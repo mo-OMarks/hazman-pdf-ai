@@ -4,6 +4,7 @@
   "main": "agent.js",
   "scripts": {
     "test": "node index.js",
+    "test2": "node ag2.js",
     "start": "npx mcp-server serve ./mcp.js"
   },
   "dependencies": {
