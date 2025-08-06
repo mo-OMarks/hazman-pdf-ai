@@ -1,0 +1,21 @@
+{
+  "name": "langgraph-kb-agent",
+  "version": "1.0.0",
+  "main": "agent.js",
+  "scripts": {
+    "test": "node index.js",
+    "start": "npx mcp-server serve ./mcp.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-agent-runtime": "^3.859.0",
+    "@aws-sdk/client-bedrock-runtime": "^3.861.0",
+    "@langchain/community": "^0.3.49",
+    "@langchain/core": "^0.3.66",
+    "@langchain/langgraph": "^0.4.2",
+    "@smithy/node-http-handler": "^4.1.0",
+    "aws-sdk": "^2.1692.0",
+    "dotenv": "^16.6.1",
+    "https-proxy-agent": "^7.0.6",
+    "pdf-parse": "^1.1.1"
+  }
+}
