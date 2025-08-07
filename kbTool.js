@@ -57,7 +57,7 @@ async function extractForecastDateFromQuestion(question) {
 Question: "${question}"
 
 If multiple dates are mentioned, return an array of dates in YYYY-MM-DD format.
-If no specific date is mentioned, return the value "general".
+If no specific date is mentioned, return the value "general"
 If it mentions a day of the week, calculate the next occurrence of that day.
 
 Date:`;
@@ -71,7 +71,6 @@ Date:`;
         messages: [
           {
             role: "user",
-            // Note: The content itself is an array of objects
             content: [
               {
                 text: prompt,
@@ -85,7 +84,7 @@ Date:`;
     const command = new InvokeModelCommand(input);
     const response = await bedrockClient.send(command);
      const responseBody = JSON.parse(new TextDecoder().decode(response.body));
-    console.log("RAW RESPONSE BODY:", JSON.stringify(responseBody, null, 2));
+    // console.log("RAW RESPONSE BODY:", JSON.stringify(responseBody, null, 2));
 
 
     const extractedDate = responseBody.output.message.content[0].text.trim();
@@ -109,8 +108,6 @@ async function pdfSearch(forecastDates, originalQuery) {
       enhancedQuery = `Weather forecast for ${forecastDates}. ${originalQuery}`;
     }
     
-    // If you have specific PDF search logic, implement it here
-    // For now, we'll use the knowledge base with the enhanced query
     const result = await queryKnowledgeBase(enhancedQuery);
     return result;
   } catch (error) {
@@ -129,8 +126,8 @@ const pdfText = await extractTextFromPDF("HazCentreCommentary_20250806130004.pdf
     const prompt = `Extract the data in relation to the users question from the PDF for the specified forecast dates.
 
 Question: "${question}"
-forecastDates: ${forecastDates}
-PDF Content: ${pdfText}
+forecastDates: "${forecastDates}"
+PDF Content: "${pdfText}"
 
 Only use information in the PDF to answer the question.
 Do not make up any information please.
@@ -147,7 +144,6 @@ If a city is mentioned, make a judgement on where a city is located geographical
         messages: [
           {
             role: "user",
-            // Note: The content itself is an array of objects
             content: [
               {
                 text: prompt,
@@ -161,7 +157,7 @@ If a city is mentioned, make a judgement on where a city is located geographical
     const command = new InvokeModelCommand(input);
     const response = await bedrockClient.send(command);
      const responseBody = JSON.parse(new TextDecoder().decode(response.body));
-    console.log("RAW RESPONSE BODY:", JSON.stringify(responseBody, null, 2));
+    // console.log("RAW RESPONSE BODY:", JSON.stringify(responseBody, null, 2));
 
 
     const extractedDate = responseBody.output.message.content[0].text.trim();
@@ -179,6 +175,7 @@ async function extractTextFromPDF(filePath) {
   const data = await pdfParse(buffer);
   return data.text;
 }
+
 async function queryKnowledgeBase(query) {
   console.log("Querying knowledge base:", query);
   try {
@@ -210,15 +207,12 @@ async function queryKnowledgeBase(query) {
   }
 }
 
-// Enhanced main query function that uses date extraction and PDF search
 async function intelligentWeatherQuery(query) {
   try {
-    // First, extract the date from the question
     const forecastDate = await extractForecastDateFromQuestion(query);
     
-    // Then search for relevant information
     let result;
-    if (forecastDate !== "general") {
+    if (forecastDate.toLowerCase().trim() !== "general") {
       console.log(`Performing date-specific search for: ${forecastDate}`);
       result = await searchPDF(query, forecastDate);
     } else {
