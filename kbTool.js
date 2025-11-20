@@ -6,7 +6,6 @@ const {
 const { HttpsProxyAgent } = require("https-proxy-agent");
 const { NodeHttpHandler } = require("@smithy/node-http-handler");
 
-// Configure proxy
 const proxyUrl = "http://webproxy-cloud.metoffice.gov.uk:8082";
 const proxyAgent = new HttpsProxyAgent(proxyUrl);
 
